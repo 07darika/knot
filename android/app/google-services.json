@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "369468434065",
+    "project_id": "hack-e5f34",
+    "storage_bucket": "hack-e5f34.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:369468434065:android:fd9c26d919fa6246184130",
+        "android_client_info": {
+          "package_name": "com.knot.energy.knot"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAuYGq1KYLNaONZVwKvKdGjzSdMNMYYCgI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

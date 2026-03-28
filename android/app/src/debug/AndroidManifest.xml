@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Flutter tool needs INTERNET for hot reload / debugging. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Firebase Auth/Firestore emulators use HTTP (not HTTPS). Android 9+ blocks
+         cleartext to LAN IPs (e.g. 192.168.x.x) unless this is true. Debug only. -->
+    <application android:usesCleartextTraffic="true" />
+</manifest>

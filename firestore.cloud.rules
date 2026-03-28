@@ -1,0 +1,39 @@
+rules_version = '2';
+// Paste into Firebase Console → Firestore → Rules → Publish.
+// Tighten before production (e.g. move escrow writes to Cloud Functions).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid);
+      allow update: if isOwner(uid);
+      allow delete: if false;
+    }
+
+    match /listings/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.sellerId == request.auth.uid;
+      allow update: if signedIn()
+        && resource.data.sellerId == request.auth.uid;
+      allow delete: if false;
+    }
+
+    match /transactions/{id} {
+      allow read: if signedIn()
+        && (resource.data.buyerId == request.auth.uid
+            || resource.data.sellerId == request.auth.uid);
+      allow create, update: if signedIn();
+      allow delete: if false;
+    }
+  }
+}
